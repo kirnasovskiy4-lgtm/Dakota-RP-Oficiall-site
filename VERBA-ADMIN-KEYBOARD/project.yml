@@ -1,0 +1,39 @@
+name: VERBAAdmin
+
+options:
+  bundleIdPrefix: com.verba
+  deploymentTarget:
+    iOS: "16.0"
+
+targets:
+
+  VERBAAdmin:
+    type: application
+    platform: iOS
+    sources:
+      - path: App
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.verba.admin
+        SWIFT_VERSION: "5.0"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: VERBA ADMIN
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+    dependencies:
+      - target: VERBAKeyboard
+        embed: true
+
+  VERBAKeyboard:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: KeyboardViewController.swift
+      - path: KeyboardView.swift
+      - path: BinderData.swift
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.verba.admin.keyboard
+        SWIFT_VERSION: "5.0"
+        INFOPLIST_FILE: Info.plist
+        APPLICATION_EXTENSION_API_ONLY: YES
+        SKIP_INSTALL: YES
