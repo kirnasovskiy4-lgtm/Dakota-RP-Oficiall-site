@@ -1,0 +1,11 @@
+{
+  "name": "VERBA ADMIN",
+  "short_name": "VERBA",
+  "description": "Особистий помічник адміністратора VERBA ONLINE",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#090708",
+  "theme_color": "#100809"
+}
