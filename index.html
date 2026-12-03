@@ -26,6 +26,14 @@
  --border:#382126;
 }
 body{
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js")
+      .catch(error => console.error("SW error:", error));
+  });
+}
+</script>
  margin:0;
  background:radial-gradient(circle at top,#301016 0,#10090b 40%,#080708 100%);
  color:var(--text);
