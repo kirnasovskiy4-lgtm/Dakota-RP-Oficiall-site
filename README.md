@@ -10,4 +10,4 @@
 - Швидке вставлення тексту в ігровий чат
 
 ## Project
-VERBA ADMIN
+VERBA ADMIN M.Henderson😎
