@@ -1,0 +1,46 @@
+name: VERBA ADMIN iOS Build
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "VERBA-ADMIN-KEYBOARD/**"
+      - ".github/workflows/ios-build.yml"
+
+jobs:
+  build:
+    runs-on: macos-latest
+
+    steps:
+      - name: Download repository
+        uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        run: |
+          cd VERBA-ADMIN-KEYBOARD
+          xcodegen generate
+
+      - name: Build iOS Simulator app
+        run: |
+          cd VERBA-ADMIN-KEYBOARD
+          xcodebuild \
+            -project VERBAAdmin.xcodeproj \
+            -scheme VERBAAdmin \
+            -sdk iphonesimulator \
+            -configuration Debug \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO
+
+      - name: Package build
+        run: |
+          cd VERBA-ADMIN-KEYBOARD
+          zip -r VERBA-ADMIN-Simulator.zip build/Build/Products/Debug-iphonesimulator/VERBAAdmin.app
+
+      - name: Upload build
+        uses: actions/upload-artifact@v4
+        with:
+          name: VERBA-ADMIN-Simulator
+          path: VERBA-ADMIN-KEYBOARD/VERBA-ADMIN-Simulator.zip
